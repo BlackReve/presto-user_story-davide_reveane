@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\IsRevisor;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // alias per proteggere le rotte dei revisori: ->middleware('isRevisor')
+        $middleware->alias([
+            'isRevisor' => IsRevisor::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

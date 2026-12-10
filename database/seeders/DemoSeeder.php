@@ -11,16 +11,32 @@ class DemoSeeder extends Seeder
     /**
      * Utenti e annunci di prova, così il sito non è vuoto quando lo si prova (e per la demo).
      * Password di tutti gli utenti: password
+     * Revisore già pronto: revisore@presto.test
      */
     public function run(): void
     {
-        // i personaggi delle User Story
-        $users = collect(['Linda', 'Pino', 'Pablo', 'Guohua'])->mapWithKeys(fn ($name) => [
-            $name => User::firstOrCreate(
+        // revisore già pronto (Pablo invece dovrà candidarsi da "Lavora con noi")
+        $revisor = User::firstOrCreate(
+            ['email' => 'revisore@presto.test'],
+            ['name' => 'Revisore', 'password' => 'password'],
+        );
+        $revisor->is_revisor = true;
+        $revisor->save();
+
+        // annunci lasciati da revisionare, per provare la zona revisore
+        $pending = ['Bicicletta da corsa in carbonio', 'Fiat Panda 1.2 2015', 'Nintendo Switch OLED', 'Scarpe da trekking n. 42'];
+
+        // i personaggi delle User Story: nessuno è revisore, così nella demo Pablo può candidarsi
+        $users = collect(['Linda', 'Pino', 'Pablo', 'Guohua'])->mapWithKeys(function ($name) {
+            $user = User::firstOrCreate(
                 ['email' => strtolower($name).'@presto.test'],
                 ['name' => $name, 'password' => 'password'],
-            ),
-        ]);
+            );
+            $user->is_revisor = false;
+            $user->save();
+
+            return [$name => $user];
+        });
 
         // [titolo, prezzo, categoria, venditore, giorni fa, descrizione]
         $articles = [
@@ -56,6 +72,18 @@ class DemoSeeder extends Seeder
 
             // date diverse, così l'ordine "dal più recente" si vede
             $article->created_at = now()->subDays($daysAgo)->subHours($i + 1);
+
+            // tutti accettati dal revisore un'ora dopo l'inserimento, tranne quelli in $pending
+            if (in_array($title, $pending)) {
+                $article->is_accepted = null;
+                $article->revisor_id = null;
+                $article->revised_at = null;
+            } else {
+                $article->is_accepted = true;
+                $article->revisor_id = $revisor->id;
+                $article->revised_at = $article->created_at->copy()->addHour();
+            }
+
             $article->save();
         }
     }

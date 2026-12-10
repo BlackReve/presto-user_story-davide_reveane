@@ -11,6 +11,7 @@
                     <li><a href="{{ route('homepage') }}">Home</a></li>
                     <li><a href="{{ route('article.index') }}">Tutti gli annunci</a></li>
                     <li><a href="{{ route('article.create') }}">Inserisci annuncio</a></li>
+                    <li><a href="{{ route('revisor.workWithUs') }}">Lavora con noi</a></li>
                 </ul>
             </div>
             <div class="col-12 col-md-4 text-center text-md-end">

@@ -43,6 +43,21 @@
 
             <ul class="navbar-nav mb-2 mb-lg-0">
                 @auth
+                    {{-- solo i revisori vedono la loro zona, con il numero di annunci da revisionare --}}
+                    @if (Auth::user()->is_revisor)
+                        <li class="nav-item">
+                            <a class="nav-link position-relative me-lg-3" href="{{ route('revisor.index') }}">
+                                <i class="fa-solid fa-clipboard-check me-1"></i> Zona revisore
+                                @if (\App\Models\Article::toBeRevisedCount() > 0)
+                                    <span class="badge rounded-pill bg-danger ms-1">
+                                        {{ \App\Models\Article::toBeRevisedCount() }}
+                                        <span class="visually-hidden">annunci da revisionare</span>
+                                    </span>
+                                @endif
+                            </a>
+                        </li>
+                    @endif
+
                     {{-- utente loggato: dropdown con il suo nome --}}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -60,6 +75,13 @@
                                     <i class="fa-solid fa-list me-1"></i> I miei annunci
                                 </a>
                             </li>
+                            @unless (Auth::user()->is_revisor)
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('revisor.workWithUs') }}">
+                                        <i class="fa-solid fa-briefcase me-1"></i> Lavora con noi
+                                    </a>
+                                </li>
+                            @endunless
                             <li><hr class="dropdown-divider border-warning"></li>
                             <li>
                                 {{-- il logout di Fortify vuole una richiesta POST --}}

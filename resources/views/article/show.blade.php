@@ -57,6 +57,17 @@
                 </ul>
 
                 {{-- se l'annuncio è mio, posso gestirlo da "I miei annunci" --}}
+                {{-- annuncio non ancora pubblico: lo vedono solo l'autore e i revisori --}}
+                @if (is_null($article->is_accepted))
+                    <div class="alert alert-warning small">
+                        <i class="fa-solid fa-hourglass-half me-1"></i> Questo annuncio è in attesa di revisione: il pubblico non lo vede ancora.
+                    </div>
+                @elseif (! $article->is_accepted)
+                    <div class="alert alert-danger small">
+                        <i class="fa-solid fa-xmark me-1"></i> Questo annuncio è stato rifiutato: il pubblico non lo vede.
+                    </div>
+                @endif
+
                 @if (Auth::id() === $article->user_id)
                     <div class="alert alert-yellow small mb-0">
                         <i class="fa-solid fa-circle-info me-1"></i> Questo è un tuo annuncio:

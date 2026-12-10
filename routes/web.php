@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\RevisorController;
 use Illuminate\Support\Facades\Route;
 
 // homepage
@@ -22,3 +23,21 @@ Route::get('/annunci/{article}', [ArticleController::class, 'show'])->name('arti
 
 // annunci di una categoria
 Route::get('/categorie/{category}', [ArticleController::class, 'byCategory'])->name('article.byCategory');
+
+// --- Revisori ---
+
+// dashboard e azioni del revisore (solo per revisori: middleware isRevisor)
+Route::middleware('isRevisor')->group(function () {
+    Route::get('/revisore', [RevisorController::class, 'index'])->name('revisor.index');
+    // PATCH: aggiorno solo una parte dell'annuncio (lo stato)
+    Route::patch('/revisore/accetta/{article}', [RevisorController::class, 'accept'])->name('revisor.accept');
+    Route::patch('/revisore/rifiuta/{article}', [RevisorController::class, 'reject'])->name('revisor.reject');
+    Route::patch('/revisore/annulla', [RevisorController::class, 'undo'])->name('revisor.undo');
+});
+
+// "Lavora con noi": la pagina la vedono tutti, la richiesta la manda solo chi è loggato
+Route::get('/lavora-con-noi', [RevisorController::class, 'workWithUs'])->name('revisor.workWithUs');
+Route::post('/lavora-con-noi', [RevisorController::class, 'becomeRevisor'])->middleware('auth')->name('revisor.becomeRevisor');
+
+// link della mail all'amministratore: funziona solo con la firma valida (middleware signed)
+Route::get('/rendi-revisore/{user}', [RevisorController::class, 'makeRevisor'])->middleware('signed')->name('make.revisor');

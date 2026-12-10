@@ -15,7 +15,16 @@
                 </h5>
                 <span class="category-badge small me-2">{{ $article->category->name }}</span>
                 <span class="fw-bold">€ {{ number_format($article->price, 2, ',', '.') }}</span>
-                <p class="small text-secondary mb-0 mt-1">Pubblicato il {{ $article->created_at->format('d/m/Y') }}</p>
+                <p class="small text-secondary mb-0 mt-1">Inserito il {{ $article->created_at->format('d/m/Y') }}</p>
+
+                {{-- stato della revisione: così l'utente sa perché l'annuncio (non) si vede --}}
+                @if (is_null($article->is_accepted))
+                    <span class="badge text-bg-warning mt-2"><i class="fa-solid fa-hourglass-half me-1"></i> In revisione</span>
+                @elseif ($article->is_accepted)
+                    <span class="badge text-bg-success mt-2"><i class="fa-solid fa-check me-1"></i> Pubblicato</span>
+                @else
+                    <span class="badge text-bg-danger mt-2"><i class="fa-solid fa-xmark me-1"></i> Rifiutato: non è visibile</span>
+                @endif
             </div>
             <button type="button" class="btn btn-outline-danger btn-sm rounded-pill"
                 wire:click="destroy({{ $article->id }})"

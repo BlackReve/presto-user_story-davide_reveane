@@ -271,3 +271,24 @@ a.category-badge:hover {
 nav .small.text-muted {
   color: #aaa !important;
 }
+
+/* Zona revisore: contatori */
+.stat-box {
+  background-color: var(--black);
+  border: 1px solid var(--yellow);
+  border-radius: 16px;
+  padding: 1rem 0.5rem;
+}
+
+.stat-number {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  color: var(--yellow);
+}
+
+/* foto segnaposto quadrate nella zona revisore */
+.revisor-img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+}

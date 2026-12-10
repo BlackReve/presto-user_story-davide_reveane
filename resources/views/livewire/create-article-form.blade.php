@@ -5,7 +5,8 @@
     @if (session('success'))
         <div class="alert alert-success" role="alert">
             <h5 class="alert-heading mb-1"><i class="fa-solid fa-circle-check me-1"></i> {{ session('success') }}</h5>
-            <p class="mb-2">Lo trovi in "I miei annunci": quando vendi l'oggetto potrai eliminarlo da lì.</p>
+            <p class="mb-2">Un revisore lo controllerà a breve: appena viene accettato sarà visibile a tutti.
+                Intanto lo trovi in "I miei annunci", dove vedi a che punto è la revisione.</p>
             <a href="{{ route('article.mine') }}" class="alert-link">Vai ai miei annunci</a>
             <span class="mx-1">oppure</span> compila di nuovo il modulo per vendere un altro oggetto.
         </div>

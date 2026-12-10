@@ -28,9 +28,9 @@ class AppServiceProvider extends ServiceProvider
 
         // rendo le categorie disponibili in tutte le viste (es. navbar),
         // solo se la tabella esiste già (altrimenti le migrazioni andrebbero in errore).
-        // withCount aggiunge articles_count: quanti annunci ha ogni categoria
+        // withCount aggiunge articles_count: quanti annunci accettati ha ogni categoria
         if (Schema::hasTable('categories')) {
-            View::share('categories', Category::withCount('articles')->orderBy('name')->get());
+            View::share('categories', Category::withCount(['articles' => fn ($query) => $query->accepted()])->orderBy('name')->get());
         }
     }
 }

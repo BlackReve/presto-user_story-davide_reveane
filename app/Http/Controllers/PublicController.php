@@ -7,11 +7,11 @@ use App\Models\Article;
 class PublicController extends Controller
 {
     /**
-     * Homepage: gli ultimi 6 annunci, dal più recente.
+     * Homepage: gli ultimi 6 annunci accettati, dal più recente.
      */
     public function homepage()
     {
-        $articles = Article::with('category')->latest()->take(6)->get();
+        $articles = Article::accepted()->with('category')->latest()->take(6)->get();
 
         return view('welcome', compact('articles'));
     }
