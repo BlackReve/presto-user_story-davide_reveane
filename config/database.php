@@ -58,6 +58,16 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'strict' => true,
+            // stessi controlli di 'strict', scritti a mano: senza questa lista TNTSearch (ricerca)
+            // usa anche NO_AUTO_CREATE_USER, che MySQL 8 non conosce più, e la creazione dell'indice va in errore
+            'modes' => [
+                'ONLY_FULL_GROUP_BY',
+                'STRICT_TRANS_TABLES',
+                'NO_ZERO_IN_DATE',
+                'NO_ZERO_DATE',
+                'ERROR_FOR_DIVISION_BY_ZERO',
+                'NO_ENGINE_SUBSTITUTION',
+            ],
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),

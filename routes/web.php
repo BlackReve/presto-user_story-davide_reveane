@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 // homepage
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 
+// ricerca full-text degli annunci
+Route::get('/ricerca/annunci', [PublicController::class, 'searchArticles'])->name('article.search');
+
 // indice di tutti gli annunci
 Route::get('/annunci', [ArticleController::class, 'index'])->name('article.index');
 

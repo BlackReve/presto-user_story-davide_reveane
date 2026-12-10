@@ -41,6 +41,9 @@
                 </li>
             </ul>
 
+            {{-- ricerca full-text: disponibile da ogni pagina --}}
+            <x-search-form class="me-lg-3 mb-2 mb-lg-0 navbar-search" placeholder="Cerca annunci..." />
+
             <ul class="navbar-nav mb-2 mb-lg-0">
                 @auth
                     {{-- solo i revisori vedono la loro zona, con il numero di annunci da revisionare --}}

@@ -7,9 +7,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Scout\Searchable;
 
 class Article extends Model
 {
+    // Scout: rende gli annunci ricercabili con la ricerca full-text
+    use Searchable;
+
     // campi che posso riempire con Article::create()
     // (is_accepted e revisor_id NO: li cambia solo il revisore con setAccepted)
     protected $fillable = [
@@ -29,6 +33,29 @@ class Article extends Model
             'is_accepted' => 'boolean',
             'revised_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Dati che finiscono nell'indice di ricerca: titolo, descrizione e nome della categoria.
+     * $this->category è la relazione, quindi cercando "elettronica" trovo gli annunci di quella categoria.
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'category' => $this->category?->name,
+        ];
+    }
+
+    /**
+     * Solo gli annunci accettati stanno nell'indice: quando un revisore accetta un annuncio
+     * (o annulla la decisione) Scout aggiorna l'indice da solo al salvataggio.
+     */
+    public function shouldBeSearchable(): bool
+    {
+        return $this->is_accepted === true;
     }
 
     /**

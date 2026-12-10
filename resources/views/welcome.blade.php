@@ -8,6 +8,13 @@
                 <h1 class="text-yellow display-1">Presto.it</h1>
                 <p class="lead text-white mb-4">Hai oggetti che non usi più? Liberatene: mettili in vendita in un lampo.</p>
 
+                {{-- ricerca in primo piano: chi arriva per comprare cerca subito quello che gli interessa --}}
+                <div class="row justify-content-center mb-4">
+                    <div class="col-11 col-md-8 col-lg-6">
+                        <x-search-form size="lg" />
+                    </div>
+                </div>
+
                 {{-- bottone "inserisci annuncio" richiesto dalla User Story #1 --}}
                 <a href="{{ route('article.create') }}" class="btn btn-custom btn-lg">
                     <i class="fa-solid fa-plus me-2"></i>Inserisci annuncio

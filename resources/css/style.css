@@ -292,3 +292,39 @@ nav .small.text-muted {
   object-fit: cover;
   width: 100%;
 }
+
+/* Form di ricerca */
+.search-form .form-control {
+  background-color: black;
+  color: white;
+  border: 1px solid var(--yellow);
+  border-right: none;
+}
+
+.search-form .form-control::placeholder {
+  color: #888;
+}
+
+.search-form .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 232, 31, 0.25);
+  border-color: var(--yellow);
+}
+
+.btn-search {
+  background-color: var(--yellow);
+  color: var(--black);
+  border: 1px solid var(--yellow);
+}
+
+.btn-search:hover,
+.btn-search:focus {
+  background-color: white;
+  color: var(--black);
+}
+
+/* nella navbar la ricerca resta compatta */
+@media (min-width: 992px) {
+  .navbar-search {
+    width: 260px;
+  }
+}
