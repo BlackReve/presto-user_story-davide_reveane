@@ -328,3 +328,28 @@ nav .small.text-muted {
     width: 260px;
   }
 }
+
+/* --- bandiere per cambiare lingua (User Story #4) --- */
+.btn-flag {
+    border: 2px solid transparent;
+    border-radius: 4px;
+    line-height: 0;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.btn-flag img {
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.btn-flag:hover,
+.btn-flag:focus-visible {
+    opacity: 1;
+}
+
+/* la lingua in uso è evidenziata in giallo */
+.btn-flag.active {
+    opacity: 1;
+    border-color: var(--yellow);
+}

@@ -32,18 +32,18 @@ class CreateArticleForm extends Component
     protected function messages()
     {
         return [
-            'title.required' => 'Il titolo è obbligatorio',
-            'title.min' => 'Il titolo deve avere almeno :min caratteri',
-            'title.max' => 'Il titolo può avere al massimo :max caratteri',
-            'description.required' => 'La descrizione è obbligatoria',
-            'description.min' => 'La descrizione deve avere almeno :min caratteri',
-            'description.max' => 'La descrizione può avere al massimo :max caratteri',
-            'price.required' => 'Il prezzo è obbligatorio',
-            'price.numeric' => 'Il prezzo deve essere un numero',
-            'price.min' => 'Il prezzo non può essere negativo',
-            'price.max' => 'Il prezzo è troppo alto',
-            'category.required' => 'Scegli una categoria',
-            'category.exists' => 'La categoria scelta non esiste',
+            'title.required' => __('ui.val_title_required'),
+            'title.min' => __('ui.val_title_min'),
+            'title.max' => __('ui.val_title_max'),
+            'description.required' => __('ui.val_description_required'),
+            'description.min' => __('ui.val_description_min'),
+            'description.max' => __('ui.val_description_max'),
+            'price.required' => __('ui.val_price_required'),
+            'price.numeric' => __('ui.val_price_numeric'),
+            'price.min' => __('ui.val_price_min'),
+            'price.max' => __('ui.val_price_max'),
+            'category.required' => __('ui.val_category_required'),
+            'category.exists' => __('ui.val_category_exists'),
         ];
     }
 
@@ -64,7 +64,7 @@ class CreateArticleForm extends Component
         ]);
 
         // messaggio di conferma
-        session()->flash('success', 'Annuncio "'.$this->article->title.'" inserito correttamente!');
+        session()->flash('success', __('ui.article_created', ['title' => $this->article->title]));
 
         // svuoto il form
         $this->cleanForm();

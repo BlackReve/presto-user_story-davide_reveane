@@ -31,7 +31,7 @@ class BecomeRevisor extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Richiesta revisore: {$this->user->name}",
+            subject: __('ui.mail_request_subject', ['name' => $this->user->name]),
         );
     }
 

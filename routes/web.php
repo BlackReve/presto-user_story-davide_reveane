@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 // homepage
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 
+// cambio lingua (form con le bandiere in navbar)
+Route::post('/lingua/{lang}', [PublicController::class, 'setLanguage'])->name('setLocale');
+
 // ricerca full-text degli annunci
 Route::get('/ricerca/annunci', [PublicController::class, 'searchArticles'])->name('article.search');
 

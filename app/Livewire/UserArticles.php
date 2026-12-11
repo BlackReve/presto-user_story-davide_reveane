@@ -18,7 +18,7 @@ class UserArticles extends Component
         $title = $article->title;
         $article->delete();
 
-        session()->flash('success', 'Annuncio "'.$title.'" eliminato.');
+        session()->flash('success', __('ui.article_deleted', ['title' => $title]));
     }
 
     public function render()

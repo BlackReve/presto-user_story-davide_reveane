@@ -38,4 +38,18 @@ class PublicController extends Controller
 
         return view('article.searched', compact('articles', 'query'));
     }
+
+    /**
+     * Cambio lingua: salvo la lingua scelta in sessione e torno alla pagina di prima.
+     * La legge poi SetLocaleMiddleware a ogni richiesta.
+     */
+    public function setLanguage($lang)
+    {
+        // accetto solo le lingue previste in config/app.php
+        abort_unless(array_key_exists($lang, config('app.available_locales')), 404);
+
+        session(['locale' => $lang]);
+
+        return redirect()->back();
+    }
 }

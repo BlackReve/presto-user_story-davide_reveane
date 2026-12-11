@@ -19,6 +19,6 @@ class IsRevisor
             return $next($request);
         }
 
-        return redirect()->route('homepage')->with('errorMessage', "Zona riservata ai revisori: puoi candidarti da \"Lavora con noi\".");
+        return redirect()->route('homepage')->with('errorMessage', __('ui.revisor_only'));
     }
 }

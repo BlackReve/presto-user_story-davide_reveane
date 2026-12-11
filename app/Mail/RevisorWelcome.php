@@ -24,7 +24,7 @@ class RevisorWelcome extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Benvenuto nel team dei revisori di Presto.it',
+            subject: __('ui.mail_welcome_subject'),
         );
     }
 

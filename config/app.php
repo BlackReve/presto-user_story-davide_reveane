@@ -82,6 +82,17 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    /*
+    | Lingue disponibili su Presto (User Story #4): codice lingua => bandiera e nome.
+    | L'inglese usa il codice 'en' (con la bandiera britannica): 'uk' per Laravel è l'ucraino.
+    */
+
+    'available_locales' => [
+        'it' => ['flag' => 'it', 'name' => 'Italiano'],
+        'en' => ['flag' => 'gb', 'name' => 'English'],
+        'es' => ['flag' => 'es', 'name' => 'Español'],
+    ],
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

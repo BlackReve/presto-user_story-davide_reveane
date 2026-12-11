@@ -63,12 +63,12 @@ class RevisorController extends Controller
     {
         // se un altro revisore l'ha già valutato nel frattempo, non lo tocco
         if (! is_null($article->is_accepted)) {
-            return redirect()->route('revisor.index')->with('errorMessage', "L'annuncio \"{$article->title}\" è già stato revisionato.");
+            return redirect()->route('revisor.index')->with('errorMessage', __('ui.already_revised', ['title' => $article->title]));
         }
 
         // il revisore non può valutare i propri annunci
         if ($article->user_id === Auth::id()) {
-            return redirect()->route('revisor.index')->with('errorMessage', 'Non puoi revisionare un tuo annuncio.');
+            return redirect()->route('revisor.index')->with('errorMessage', __('ui.cannot_review_own'));
         }
 
         $article->setAccepted($accepted);
@@ -76,9 +76,7 @@ class RevisorController extends Controller
         // mi segno l'ultima operazione, così si può annullare
         session(['last_revised_id' => $article->id]);
 
-        $action = $accepted ? 'accettato' : 'rifiutato';
-
-        return redirect()->route('revisor.index')->with('message', "Hai $action l'annuncio \"{$article->title}\".");
+        return redirect()->route('revisor.index')->with('message', __($accepted ? 'ui.article_accepted' : 'ui.article_rejected', ['title' => $article->title]));
     }
 
     /**
@@ -90,13 +88,13 @@ class RevisorController extends Controller
 
         // si può annullare solo un'operazione fatta da me e non ancora annullata
         if (! $article || $article->revisor_id !== Auth::id()) {
-            return redirect()->route('revisor.index')->with('errorMessage', 'Non ci sono operazioni da annullare.');
+            return redirect()->route('revisor.index')->with('errorMessage', __('ui.nothing_to_undo'));
         }
 
         $article->setAccepted(null);
         session()->forget('last_revised_id');
 
-        return redirect()->route('revisor.index')->with('message', "Operazione annullata: \"{$article->title}\" è di nuovo da revisionare.");
+        return redirect()->route('revisor.index')->with('message', __('ui.undo_done', ['title' => $article->title]));
     }
 
     /**
@@ -115,15 +113,15 @@ class RevisorController extends Controller
         $user = Auth::user();
 
         if ($user->is_revisor) {
-            return redirect()->route('revisor.index')->with('message', 'Sei già un revisore!');
+            return redirect()->route('revisor.index')->with('message', __('ui.already_revisor'));
         }
 
         $data = $request->validate(
             ['motivation' => 'required|min:20|max:1000'],
             [
-                'motivation.required' => 'Raccontaci perché vuoi entrare nel team',
-                'motivation.min' => 'Scrivi almeno :min caratteri',
-                'motivation.max' => 'Puoi scrivere al massimo :max caratteri',
+                'motivation.required' => __('ui.motivation_required'),
+                'motivation.min' => __('ui.motivation_min'),
+                'motivation.max' => __('ui.motivation_max'),
             ],
         );
 
@@ -133,7 +131,7 @@ class RevisorController extends Controller
 
         Mail::to(config('mail.admin_address'))->send(new BecomeRevisor($user, $data['motivation'], $link));
 
-        return redirect()->route('homepage')->with('message', 'Richiesta inviata! Ti scriveremo appena il team l\'avrà valutata.');
+        return redirect()->route('homepage')->with('message', __('ui.request_sent'));
     }
 
     /**
@@ -147,6 +145,6 @@ class RevisorController extends Controller
         // avviso l'utente che è stato accettato
         Mail::to($user->email)->send(new RevisorWelcome($user));
 
-        return redirect()->route('homepage')->with('message', "{$user->name} ora è un revisore.");
+        return redirect()->route('homepage')->with('message', __('ui.made_revisor', ['name' => $user->name]));
     }
 }
