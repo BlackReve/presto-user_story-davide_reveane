@@ -9,33 +9,58 @@
         </p>
 
         <div class="row g-5">
-            {{-- Carosello con foto segnaposto: con la User Story #5 diventeranno le foto vere --}}
+            {{-- Foto dell'annuncio: carosello con tutte le foto caricate dal venditore --}}
             <div class="col-12 col-lg-7">
-                <div id="articleCarousel" class="carousel slide carousel-article" data-bs-ride="carousel">
-                    <div class="carousel-indicators">
-                        @for ($i = 0; $i < 3; $i++)
-                            <button type="button" data-bs-target="#articleCarousel" data-bs-slide-to="{{ $i }}"
-                                @class(['active' => $i === 0])
-                                aria-label="{{ __('ui.photo_n_of', ['n' => $i + 1, 'title' => $article->title]) }}"></button>
-                        @endfor
-                    </div>
-                    <div class="carousel-inner">
-                        @for ($i = 0; $i < 3; $i++)
-                            <div @class(['carousel-item', 'active' => $i === 0])>
-                                <img src="https://picsum.photos/seed/presto-{{ $article->id }}{{ $i ? '-' . $i : '' }}/900/600"
-                                    class="d-block w-100" alt="{{ __('ui.photo_n_of', ['n' => $i + 1, 'title' => $article->title]) }}">
+                @if ($article->images->isNotEmpty())
+                    <div id="articleCarousel" class="carousel slide carousel-article">
+                        {{-- indicatori e frecce servono solo se c'è più di una foto --}}
+                        @if ($article->images->count() > 1)
+                            <div class="carousel-indicators">
+                                @foreach ($article->images as $key => $image)
+                                    <button type="button" data-bs-target="#articleCarousel" data-bs-slide-to="{{ $key }}"
+                                        @class(['active' => $loop->first]) @if ($loop->first) aria-current="true" @endif
+                                        aria-label="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article->title]) }}"></button>
+                                @endforeach
                             </div>
-                        @endfor
+                        @endif
+                        <div class="carousel-inner">
+                            @foreach ($article->images as $key => $image)
+                                <div @class(['carousel-item', 'active' => $loop->first])>
+                                    <img src="{{ $image->url }}" class="d-block w-100"
+                                        alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article->title]) }}">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if ($article->images->count() > 1)
+                            <button class="carousel-control-prev" type="button" data-bs-target="#articleCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">{{ __('ui.previous') }}</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#articleCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">{{ __('ui.next') }}</span>
+                            </button>
+                        @endif
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#articleCarousel" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">{{ __('ui.previous') }}</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#articleCarousel" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">{{ __('ui.next') }}</span>
-                    </button>
-                </div>
+
+                    {{-- miniature sotto il carosello: Pino vede subito quante foto ci sono e salta a quella che vuole --}}
+                    @if ($article->images->count() > 1)
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            @foreach ($article->images as $key => $image)
+                                <button type="button" class="btn p-0 border-0" data-bs-target="#articleCarousel"
+                                    data-bs-slide-to="{{ $key }}" aria-label="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article->title]) }}">
+                                    <img src="{{ $image->url }}" class="my-article-thumb" alt="">
+                                </button>
+                            @endforeach
+                        </div>
+                    @endif
+                @else
+                    {{-- nessuna foto: immagine segnaposto --}}
+                    <div class="carousel-article">
+                        <img src="https://picsum.photos/seed/presto-{{ $article->id }}/900/600" class="d-block w-100"
+                            alt="{{ __('ui.photo_of', ['title' => $article->title]) }}">
+                    </div>
+                @endif
             </div>
 
             {{-- Informazioni dell'annuncio --}}

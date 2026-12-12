@@ -353,3 +353,30 @@ nav .small.text-muted {
     opacity: 1;
     border-color: var(--yellow);
 }
+
+/* --- anteprima delle foto nel form (User Story #5) --- */
+/* div con background-image: simula già il ritaglio quadrato che avrà la foto */
+.img-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--yellow);
+    border-radius: 10px;
+    background-position: center;
+    background-size: cover;
+}
+
+.img-preview-cover {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+}
+
+/* miniatura della copertina in "I miei annunci" */
+.my-article-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--yellow);
+}

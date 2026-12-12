@@ -14,7 +14,7 @@ class PublicController extends Controller
      */
     public function homepage()
     {
-        $articles = Article::accepted()->with('category')->latest()->take(6)->get();
+        $articles = Article::accepted()->with(['category', 'images'])->latest()->take(6)->get();
 
         return view('welcome', compact('articles'));
     }
@@ -35,7 +35,7 @@ class PublicController extends Controller
 
         try {
             $articles = Article::search($query)
-                ->query(fn ($builder) => $builder->with('category'))
+                ->query(fn ($builder) => $builder->with(['category', 'images']))
                 ->paginate(6)
                 ->withQueryString(); // la ricerca resta nei link della paginazione (?query=...&page=2)
         } catch (IndexNotFoundException $e) {

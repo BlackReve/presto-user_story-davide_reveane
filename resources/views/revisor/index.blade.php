@@ -42,16 +42,26 @@
 
         @if ($article_to_check)
             <div class="row g-4">
-                {{-- 6 foto segnaposto: con la User Story #5 diventeranno le foto vere --}}
+                {{-- foto caricate dall'utente: il revisore controlla anche quelle --}}
                 <div class="col-12 col-lg-6 order-2 order-lg-1">
-                    <div class="row g-2">
-                        @for ($i = 0; $i < 6; $i++)
-                            <div class="col-4">
-                                <img src="https://picsum.photos/seed/presto-{{ $article_to_check->id }}-{{ $i }}/300/300"
-                                    class="img-fluid rounded revisor-img" alt="{{ __('ui.photo_n_of', ['n' => $i + 1, 'title' => $article_to_check->title]) }}">
-                            </div>
-                        @endfor
-                    </div>
+                    @if ($article_to_check->images->count() > 0)
+                        <div class="row g-2">
+                            @foreach ($article_to_check->images as $key => $image)
+                                <div class="col-4">
+                                    {{-- cliccando si apre la foto intera in un'altra scheda, per vederla bene --}}
+                                    <a href="{{ $image->url }}" target="_blank">
+                                        <img src="{{ $image->url }}" class="img-fluid rounded revisor-img"
+                                            alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article_to_check->title]) }}">
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        {{-- nessuna foto: segnaposto, e il revisore lo sa --}}
+                        <img src="{{ $article_to_check->cover_url }}" class="img-fluid rounded revisor-img w-100"
+                            alt="{{ __('ui.photo_of', ['title' => $article_to_check->title]) }}">
+                        <p class="small text-secondary mt-2 mb-0"><i class="fa-regular fa-image me-1"></i>{{ __('ui.no_photos') }}</p>
+                    @endif
                 </div>
 
                 {{-- su telefono i dettagli e i bottoni vengono prima delle foto: il revisore non deve scorrere ogni volta --}}

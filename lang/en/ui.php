@@ -197,6 +197,20 @@ return [
     'mail_welcome_text1' => 'Your application has been accepted: you are now a Presto.it reviewer.',
     'mail_welcome_text2' => 'Log in and open the Reviewer area from the menu: you will find the ads to check, one at a time. Work whenever you like.',
 
+    // --- Photos (User Story #5) ---
+    'photos_label' => 'Photos',
+    'photos_help' => 'You can pick several at once, even in more than one go: up to 6 photos, 1 MB each. The first one is the cover.',
+    'photos_uploading' => 'Uploading photos...',
+    'cover' => 'Cover',
+    'make_cover' => 'Use as cover',
+    'remove' => 'Remove',
+    'remove_photo' => 'Remove photo :n',
+    'no_photos' => 'The seller did not upload any photos.',
+    'photos_count' => '{0} no photos|{1} :count photo|[2,*] :count photos',
+    'val_image_type' => 'You can only upload images (jpg, png, webp...)',
+    'val_image_size' => 'Each photo can be at most 1 MB',
+    'val_images_max' => 'You can upload at most :max photos per ad',
+
     // --- Categories: the key is the name stored in the database ---
     'categories' => [
         'Elettronica' => 'Electronics',

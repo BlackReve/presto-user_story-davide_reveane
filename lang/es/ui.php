@@ -197,6 +197,20 @@ return [
     'mail_welcome_text1' => 'Tu solicitud ha sido aceptada: desde ahora eres revisor de Presto.it.',
     'mail_welcome_text2' => 'Inicia sesión y abre la Zona revisor desde el menú: encontrarás los anuncios por revisar, uno a uno. Puedes trabajar cuando quieras.',
 
+    // --- Fotos (User Story #5) ---
+    'photos_label' => 'Fotos',
+    'photos_help' => 'Puedes elegir varias a la vez, incluso en varias veces: máximo 6 fotos, cada una hasta 1 MB. La primera es la portada.',
+    'photos_uploading' => 'Subiendo las fotos...',
+    'cover' => 'Portada',
+    'make_cover' => 'Usar como portada',
+    'remove' => 'Quitar',
+    'remove_photo' => 'Quitar la foto :n',
+    'no_photos' => 'El vendedor no ha subido fotos.',
+    'photos_count' => '{0} ninguna foto|{1} :count foto|[2,*] :count fotos',
+    'val_image_type' => 'Solo puedes subir imágenes (jpg, png, webp...)',
+    'val_image_size' => 'Cada foto puede pesar como máximo 1 MB',
+    'val_images_max' => 'Puedes subir como máximo :max fotos por anuncio',
+
     // --- Categorías: la clave es el nombre guardado en la base de datos ---
     'categories' => [
         'Elettronica' => 'Electrónica',

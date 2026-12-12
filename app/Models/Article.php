@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Scout\Searchable;
 
 class Article extends Model
@@ -78,6 +80,35 @@ class Article extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Relazione 1-N: un annuncio ha tante foto. La prima inserita è la copertina.
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(Image::class)->orderBy('id');
+    }
+
+    /**
+     * Foto di copertina (card, I miei annunci): la prima foto, o un segnaposto se non ce ne sono.
+     * Uso: $article->cover_url
+     */
+    public function getCoverUrlAttribute(): string
+    {
+        $cover = $this->images->first();
+
+        return $cover ? $cover->url : "https://picsum.photos/seed/presto-{$this->id}/600/400";
+    }
+
+    /**
+     * Elimina l'annuncio insieme ai file delle sue foto: le righe della tabella images
+     * le cancella il database (cascadeOnDelete), i file in storage invece vanno tolti a mano.
+     */
+    public function deleteWithImages(): void
+    {
+        Storage::disk('public')->delete($this->images->pluck('path')->all());
+        $this->delete();
     }
 
     /**

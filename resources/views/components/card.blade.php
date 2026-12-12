@@ -1,8 +1,8 @@
 {{-- card di un annuncio: usata in homepage, indice, categoria e dettaglio --}}
 <div class="card card-article h-100">
     <a href="{{ route('article.show', $article) }}">
-        {{-- foto segnaposto (le foto vere arriveranno con la User Story #5) --}}
-        <img src="https://picsum.photos/seed/presto-{{ $article->id }}/600/400" class="card-img-top"
+        {{-- copertina: la prima foto dell'annuncio, o un segnaposto se non ne ha --}}
+        <img src="{{ $article->cover_url }}" class="card-img-top"
             alt="{{ __('ui.photo_of', ['title' => $article->title]) }}" loading="lazy">
     </a>
     <div class="card-body d-flex flex-column">

@@ -16,7 +16,8 @@ class UserArticles extends Component
         $article = Auth::user()->articles()->findOrFail($id);
 
         $title = $article->title;
-        $article->delete();
+        // elimino anche i file delle foto, non solo le righe nel database
+        $article->deleteWithImages();
 
         session()->flash('success', __('ui.article_deleted', ['title' => $title]));
     }
@@ -24,7 +25,7 @@ class UserArticles extends Component
     public function render()
     {
         // annunci dell'utente loggato, dal più recente
-        $articles = Auth::user()->articles()->with('category')->latest()->get();
+        $articles = Auth::user()->articles()->with(['category', 'images'])->latest()->get();
 
         return view('livewire.user-articles', compact('articles'));
     }

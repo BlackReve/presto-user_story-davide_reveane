@@ -42,7 +42,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $articles = Article::accepted()->with('category')->latest()->paginate(6);
+        $articles = Article::accepted()->with(['category', 'images'])->latest()->paginate(6);
 
         return view('article.index', compact('articles'));
     }
@@ -59,7 +59,7 @@ class ArticleController extends Controller implements HasMiddleware
 
         // altri annunci accettati della stessa categoria, per continuare a cercare affari simili
         $related = Article::accepted()
-            ->with('category')
+            ->with(['category', 'images'])
             ->where('category_id', $article->category_id)
             ->where('id', '!=', $article->id)
             ->latest()
@@ -74,7 +74,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function byCategory(Category $category)
     {
-        $articles = $category->articles()->accepted()->with('category')->latest()->paginate(6);
+        $articles = $category->articles()->accepted()->with(['category', 'images'])->latest()->paginate(6);
 
         return view('article.byCategory', compact('articles', 'category'));
     }

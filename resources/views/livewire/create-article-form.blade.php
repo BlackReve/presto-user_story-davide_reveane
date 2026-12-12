@@ -62,8 +62,66 @@
         @enderror
     </div>
 
+    {{-- Foto (User Story #5): si possono scegliere più foto insieme, anche in più volte --}}
+    <div class="mb-4">
+        <label for="temporary_images" class="form-label d-flex justify-content-between">
+            <span>{{ __('ui.photos_label') }}</span>
+            <span class="text-secondary small">{{ count($images) }} / {{ \App\Livewire\CreateArticleForm::MAX_IMAGES }}</span>
+        </label>
+
+        @if (count($images) < \App\Livewire\CreateArticleForm::MAX_IMAGES)
+            <input type="file" id="temporary_images" wire:model="temporary_images" multiple accept="image/*"
+                wire:key="file-input-{{ $fileInputKey }}"
+                class="form-control @error('temporary_images') is-invalid @enderror @if ($errors->has('temporary_images.*')) is-invalid @endif">
+        @endif
+        <div class="form-text text-secondary">{{ __('ui.photos_help') }}</div>
+
+        {{-- errori: uno per il gruppo (troppe foto), uno per il singolo file (non è un'immagine, troppo pesante) --}}
+        @error('temporary_images')
+            <div class="invalid-feedback d-block">{{ $message }}</div>
+        @enderror
+        @if ($errors->has('temporary_images.*'))
+            <div class="invalid-feedback d-block">{{ $errors->first('temporary_images.*') }}</div>
+        @endif
+
+        {{-- mentre Livewire carica le foto sul server --}}
+        <div wire:loading wire:target="temporary_images" class="small text-yellow mt-2">
+            <i class="fa-solid fa-spinner fa-spin me-1"></i> {{ __('ui.photos_uploading') }}
+        </div>
+
+        {{-- anteprima: temporaryUrl() è l'indirizzo provvisorio della foto appena caricata --}}
+        @if (! empty($images))
+            <div class="row g-3 mt-1">
+                @foreach ($images as $key => $image)
+                    <div class="col-6 col-md-4" wire:key="preview-{{ $key }}-{{ $image->getFilename() }}">
+                        <div class="img-preview" style="background-image: url('{{ $image->temporaryUrl() }}')">
+                            @if ($key === 0)
+                                <span class="badge bg-yellow text-dark img-preview-cover">
+                                    <i class="fa-solid fa-star me-1"></i>{{ __('ui.cover') }}
+                                </span>
+                            @endif
+                        </div>
+                        <div class="d-flex gap-2 mt-2">
+                            @if ($key !== 0)
+                                <button type="button" class="btn btn-outline-warning btn-sm rounded-pill flex-fill"
+                                    wire:click="makeCover({{ $key }})" title="{{ __('ui.make_cover') }}">
+                                    <i class="fa-solid fa-star"></i><span class="d-none d-lg-inline ms-1">{{ __('ui.cover') }}</span>
+                                </button>
+                            @endif
+                            <button type="button" class="btn btn-outline-danger btn-sm rounded-pill flex-fill"
+                                wire:click="removeImage({{ $key }})" aria-label="{{ __('ui.remove_photo', ['n' => $key + 1]) }}">
+                                <i class="fa-solid fa-trash"></i><span class="d-none d-lg-inline ms-1">{{ __('ui.remove') }}</span>
+                            </button>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
     <div class="text-center">
-        <button type="submit" class="btn btn-custom">
+        {{-- non si può pubblicare mentre le foto si stanno ancora caricando --}}
+        <button type="submit" class="btn btn-custom" wire:loading.attr="disabled" wire:target="temporary_images,store">
             <span wire:loading.remove wire:target="store"><i class="fa-solid fa-paper-plane me-1"></i> {{ __('ui.publish') }}</span>
             <span wire:loading wire:target="store">{{ __('ui.saving') }}</span>
         </button>

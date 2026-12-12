@@ -21,7 +21,7 @@ class RevisorController extends Controller
     {
         // primo annuncio ancora da revisionare (is_accepted null), escludendo quelli del revisore stesso:
         // nessuno deve poter approvare i propri annunci
-        $article_to_check = Article::with(['category', 'user'])
+        $article_to_check = Article::with(['category', 'user', 'images'])
             ->whereNull('is_accepted')
             ->where('user_id', '!=', Auth::id())
             ->oldest()

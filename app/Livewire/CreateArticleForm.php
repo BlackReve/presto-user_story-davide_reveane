@@ -6,9 +6,13 @@ use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class CreateArticleForm extends Component
 {
+    // permette a Livewire di ricevere file dal form (User Story #5)
+    use WithFileUploads;
+
     // proprietà collegate ai campi del form con wire:model
     // con #[Validate] Livewire 3 valida il campo appena cambia
     #[Validate('required|min:5|max:100')]
@@ -25,6 +29,18 @@ class CreateArticleForm extends Component
 
     // l'annuncio appena creato
     public $article;
+
+    // foto scelte per l'annuncio (anteprima + salvataggio); la prima è la copertina
+    public $images = [];
+
+    // foto appena selezionate nell'input file (wire:model): vengono aggiunte a $images
+    public $temporary_images;
+
+    // cambia a ogni selezione: serve a svuotare l'input file (vedi wire:key nella vista)
+    public $fileInputKey = 0;
+
+    // numero massimo di foto per annuncio
+    public const MAX_IMAGES = 6;
 
     /**
      * Messaggi di errore personalizzati.
@@ -44,7 +60,60 @@ class CreateArticleForm extends Component
             'price.max' => __('ui.val_price_max'),
             'category.required' => __('ui.val_category_required'),
             'category.exists' => __('ui.val_category_exists'),
+            'temporary_images.*.image' => __('ui.val_image_type'),
+            'temporary_images.*.max' => __('ui.val_image_size'),
+            'temporary_images.max' => __('ui.val_images_max', ['max' => self::MAX_IMAGES]),
         ];
+    }
+
+    /**
+     * Hook di Livewire "updated" + nome della proprietà: parte da solo ogni volta che
+     * l'utente seleziona delle foto. Le controllo e le aggiungo a quelle già scelte.
+     */
+    public function updatedTemporaryImages()
+    {
+        // posti ancora liberi: si possono scegliere le foto in più volte, ma in tutto al massimo 6
+        $free = self::MAX_IMAGES - count($this->images);
+
+        try {
+            $this->validate([
+                'temporary_images.*' => 'image|max:1024', // ogni file: solo immagini, max 1 MB
+                'temporary_images' => 'max:'.$free,      // tutto il gruppo: non più dei posti liberi
+            ]);
+
+            foreach ($this->temporary_images as $image) {
+                $this->images[] = $image;
+            }
+        } finally {
+            // in ogni caso (foto aggiunte o errore) svuoto l'input file: cambiando la sua wire:key
+            // Livewire lo ridisegna vuoto, pronto per aggiungere altre foto
+            $this->reset('temporary_images');
+            $this->fileInputKey++;
+        }
+    }
+
+    /**
+     * Toglie una foto dall'anteprima (non verrà salvata).
+     */
+    public function removeImage($key)
+    {
+        if (in_array($key, array_keys($this->images))) {
+            unset($this->images[$key]);
+            // rinumero le chiavi (0, 1, 2...) così la prima resta sempre la copertina
+            $this->images = array_values($this->images);
+        }
+    }
+
+    /**
+     * Sposta una foto al primo posto: diventa la copertina dell'annuncio.
+     */
+    public function makeCover($key)
+    {
+        if (in_array($key, array_keys($this->images))) {
+            $cover = $this->images[$key];
+            unset($this->images[$key]);
+            array_unshift($this->images, $cover);
+        }
     }
 
     /**
@@ -63,6 +132,14 @@ class CreateArticleForm extends Component
             'category_id' => $this->category,
         ]);
 
+        // salvo ogni foto con il File Storage di Laravel: il file va in storage/app/public/images
+        // e nella tabella images resta solo il percorso, collegato all'annuncio dalla relazione
+        foreach ($this->images as $image) {
+            $this->article->images()->create([
+                'path' => $image->store('images', 'public'),
+            ]);
+        }
+
         // messaggio di conferma
         session()->flash('success', __('ui.article_created', ['title' => $this->article->title]));
 
@@ -78,7 +155,7 @@ class CreateArticleForm extends Component
      */
     protected function cleanForm()
     {
-        $this->reset(['title', 'description', 'price', 'category']);
+        $this->reset(['title', 'description', 'price', 'category', 'images', 'temporary_images']);
     }
 
     public function render()

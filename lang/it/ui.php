@@ -198,6 +198,20 @@ return [
     'mail_welcome_text1' => 'La tua richiesta è stata accettata: da ora sei un revisore di Presto.it.',
     'mail_welcome_text2' => 'Accedi al sito e apri la Zona revisore dal menu: troverai gli annunci da controllare, uno alla volta. Puoi lavorare quando vuoi.',
 
+    // --- Foto (User Story #5) ---
+    'photos_label' => 'Foto',
+    'photos_help' => 'Puoi sceglierne più di una insieme, anche in più volte: massimo 6 foto, ognuna fino a 1 MB. La prima è la copertina.',
+    'photos_uploading' => 'Caricamento delle foto...',
+    'cover' => 'Copertina',
+    'make_cover' => 'Usa come copertina',
+    'remove' => 'Rimuovi',
+    'remove_photo' => 'Rimuovi la foto :n',
+    'no_photos' => 'Il venditore non ha caricato foto.',
+    'photos_count' => '{0} nessuna foto|{1} :count foto|[2,*] :count foto',
+    'val_image_type' => 'Puoi caricare solo immagini (jpg, png, webp...)',
+    'val_image_size' => 'Ogni foto può pesare al massimo 1 MB',
+    'val_images_max' => 'Puoi caricare al massimo :max foto per annuncio',
+
     // --- Categorie: la chiave è il nome salvato nel database ---
     'categories' => [
         'Elettronica' => 'Elettronica',
