@@ -37,15 +37,21 @@ class Article extends Model
 
     /**
      * Dati che finiscono nell'indice di ricerca: titolo, descrizione e nome della categoria.
-     * $this->category è la relazione, quindi cercando "elettronica" trovo gli annunci di quella categoria.
+     * La categoria è salvata in tutte le lingue del sito: "Elettronica", "Electronics" ed "Electrónica"
+     * trovano gli stessi annunci, qualunque lingua stia usando chi cerca.
      */
     public function toSearchableArray(): array
     {
+        $categoryNames = collect(array_keys(config('app.available_locales')))
+            ->map(fn ($locale) => __("ui.categories.{$this->category?->name}", [], $locale))
+            ->unique()
+            ->implode(' ');
+
         return [
             'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'category' => $this->category?->name,
+            'category' => $categoryNames,
         ];
     }
 

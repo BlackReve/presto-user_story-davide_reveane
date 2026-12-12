@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'driver' => env('SCOUT_DRIVER', 'collection'),
+    'driver' => env('SCOUT_DRIVER', 'tntsearch'), // tntsearch anche se nel .env manca SCOUT_DRIVER
 
     /*
     |--------------------------------------------------------------------------
@@ -271,6 +271,8 @@ return [
     | L'indice viene salvato in storage/ (file .index, esclusi da git).
     | fuzziness: trova anche parole scritte con qualche errore (es. "biciclete").
     | asYouType: l'ultima parola vale anche come inizio di parola (es. "bici" trova "bicicletta").
+    | stopwords: parole troppo comuni che non vanno nell'indice. Senza, cercando "Casa e giardino"
+    | la "e" trovava quasi tutti gli annunci (c'è in "Musica e film", nelle descrizioni...).
     |
     */
 
@@ -286,6 +288,15 @@ return [
         'asYouType' => true,
         'searchBoolean' => env('TNTSEARCH_BOOLEAN', false),
         'maxDocs' => env('TNTSEARCH_MAX_DOCS', 500),
+        'stopwords' => [
+            'a', 'ad', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'con', 'col', 'da', 'dal', 'dallo', 'dalla',
+            'dai', 'dagli', 'dalle', 'di', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'e', 'ed', 'è',
+            'fra', 'gli', 'i', 'il', 'in', 'la', 'le', 'lo', 'ma', 'nel', 'nello', 'nella', 'nei', 'negli',
+            'nelle', 'o', 'per', 'su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'tra', 'un', 'uno',
+            'una', 'che', 'non', 'mi', 'si', 'ha', 'ho',
+            // stesse parole in inglese e spagnolo (i nomi delle categorie sono anche in queste lingue)
+            'and', 'the', 'of', 'y', 'el', 'los', 'las', 'de',
+        ],
     ],
 
 ];

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use TeamTNT\TNTSearch\Exceptions\IndexNotFoundException;
 
 class PublicController extends Controller
 {
@@ -31,10 +33,16 @@ class PublicController extends Controller
             return redirect()->route('article.index');
         }
 
-        $articles = Article::search($query)
-            ->query(fn ($builder) => $builder->with('category'))
-            ->paginate(6)
-            ->withQueryString(); // la ricerca resta nei link della paginazione (?query=...&page=2)
+        try {
+            $articles = Article::search($query)
+                ->query(fn ($builder) => $builder->with('category'))
+                ->paginate(6)
+                ->withQueryString(); // la ricerca resta nei link della paginazione (?query=...&page=2)
+        } catch (IndexNotFoundException $e) {
+            // l'indice (storage/articles.index) nasce col primo annuncio inserito:
+            // prima di allora non c'è niente da trovare, quindi mostro "nessun risultato" invece di un errore
+            $articles = new LengthAwarePaginator([], 0, 6);
+        }
 
         return view('article.searched', compact('articles', 'query'));
     }

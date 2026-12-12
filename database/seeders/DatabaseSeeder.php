@@ -7,14 +7,13 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Popola il database: categorie e dati di prova.
+     * Popola il database solo con le categorie.
+     * Utenti e annunci si creano solo dal sito: registrazione e form "Inserisci annuncio".
      */
     public function run(): void
     {
         $this->call([
             CategoriesSeeder::class,
-            // utenti e annunci di prova (password di tutti: password)
-            DemoSeeder::class,
         ]);
     }
 }
