@@ -98,16 +98,17 @@ class Article extends Model
     {
         $cover = $this->images->first();
 
-        return $cover ? $cover->url : "https://picsum.photos/seed/presto-{$this->id}/600/400";
+        return $cover ? $cover->getUrl(900, 600) : "https://picsum.photos/seed/presto-{$this->id}/900/600";
     }
 
     /**
      * Elimina l'annuncio insieme ai file delle sue foto: le righe della tabella images
      * le cancella il database (cascadeOnDelete), i file in storage invece vanno tolti a mano.
+     * Le foto (originali e ritagli) stanno tutte in storage/app/public/articles/{id}: elimino la cartella.
      */
     public function deleteWithImages(): void
     {
-        Storage::disk('public')->delete($this->images->pluck('path')->all());
+        Storage::disk('public')->deleteDirectory("articles/{$this->id}");
         $this->delete();
     }
 

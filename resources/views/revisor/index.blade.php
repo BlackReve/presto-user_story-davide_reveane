@@ -48,11 +48,9 @@
                         <div class="row g-2">
                             @foreach ($article_to_check->images as $key => $image)
                                 <div class="col-4">
-                                    {{-- cliccando si apre la foto intera in un'altra scheda, per vederla bene --}}
-                                    <a href="{{ $image->url }}" target="_blank">
-                                        <img src="{{ $image->url }}" class="img-fluid rounded revisor-img"
-                                            alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article_to_check->title]) }}">
-                                    </a>
+                                    {{-- getUrl(900, 600): la versione ritagliata dal job ResizeImage --}}
+                                    <img src="{{ $image->getUrl(900, 600) }}" class="img-fluid rounded revisor-img"
+                                        alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article_to_check->title]) }}">
                                 </div>
                             @endforeach
                         </div>

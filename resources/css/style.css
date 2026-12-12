@@ -286,7 +286,7 @@ nav .small.text-muted {
   color: var(--yellow);
 }
 
-/* foto segnaposto quadrate nella zona revisore */
+/* foto quadrate nella zona revisore */
 .revisor-img {
   aspect-ratio: 1 / 1;
   object-fit: cover;

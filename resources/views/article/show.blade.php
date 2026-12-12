@@ -26,7 +26,7 @@
                         <div class="carousel-inner">
                             @foreach ($article->images as $key => $image)
                                 <div @class(['carousel-item', 'active' => $loop->first])>
-                                    <img src="{{ $image->url }}" class="d-block w-100"
+                                    <img src="{{ $image->getUrl(900, 600) }}" class="d-block w-100"
                                         alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article->title]) }}">
                                 </div>
                             @endforeach
@@ -49,7 +49,7 @@
                             @foreach ($article->images as $key => $image)
                                 <button type="button" class="btn p-0 border-0" data-bs-target="#articleCarousel"
                                     data-bs-slide-to="{{ $key }}" aria-label="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article->title]) }}">
-                                    <img src="{{ $image->url }}" class="my-article-thumb" alt="">
+                                    <img src="{{ $image->getUrl(900, 600) }}" class="my-article-thumb" alt="">
                                 </button>
                             @endforeach
                         </div>

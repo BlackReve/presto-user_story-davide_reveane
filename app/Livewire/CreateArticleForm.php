@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Jobs\ResizeImage;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -132,12 +134,19 @@ class CreateArticleForm extends Component
             'category_id' => $this->category,
         ]);
 
-        // salvo ogni foto con il File Storage di Laravel: il file va in storage/app/public/images
-        // e nella tabella images resta solo il percorso, collegato all'annuncio dalla relazione
-        foreach ($this->images as $image) {
-            $this->article->images()->create([
-                'path' => $image->store('images', 'public'),
-            ]);
+        // salvo ogni foto con il File Storage di Laravel, in una cartella per annuncio:
+        // storage/app/public/articles/{id}. Nella tabella images resta solo il percorso.
+        if (count($this->images) > 0) {
+            foreach ($this->images as $image) {
+                $newFileName = "articles/{$this->article->id}";
+                $newImage = $this->article->images()->create(['path' => $image->store($newFileName, 'public')]);
+                // il ritaglio lo fa un job in coda (User Story #6): la pubblicazione non aspetta
+                dispatch(new ResizeImage($newImage->path, 900, 600));
+            }
+
+            // cancello la cartella dei file temporanei di Livewire.
+            // Nella guida è storage/app/livewire-tmp: da Laravel 11 i file privati stanno in storage/app/private
+            File::deleteDirectory(storage_path('app/private/livewire-tmp'));
         }
 
         // messaggio di conferma

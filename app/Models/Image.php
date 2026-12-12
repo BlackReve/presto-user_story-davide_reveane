@@ -19,11 +19,28 @@ class Image extends Model
     }
 
     /**
-     * Indirizzo pubblico della foto, da usare in <img src="...">: $image->url
-     * Storage::url() trasforma "images/abc.jpg" in "/storage/images/abc.jpg".
+     * Metodo statico: si chiama sulla classe, Image::getUrlByFilePath(...).
+     * Senza misure restituisce l'URL della foto originale,
+     * con le misure quello della versione ritagliata dal job ResizeImage.
      */
-    public function getUrlAttribute(): string
+    public static function getUrlByFilePath($filePath, $w = null, $h = null)
     {
-        return Storage::url($this->path);
+        if (! $w && ! $h) {
+            return Storage::url($filePath);
+        }
+
+        $path = dirname($filePath);
+        $filename = basename($filePath);
+        $file = "{$path}/crop_{$w}x{$h}_{$filename}";
+
+        return Storage::url($file);
+    }
+
+    /**
+     * Si chiama su una foto: $image->getUrl(900, 600)
+     */
+    public function getUrl($w = null, $h = null)
+    {
+        return self::getUrlByFilePath($this->path, $w, $h);
     }
 }
