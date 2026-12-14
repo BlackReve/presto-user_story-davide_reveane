@@ -28,3 +28,6 @@ Thumbs.db
 
 # indici di ricerca di TNTSearch (Scout)
 /storage/*.index
+
+# chiavi di Google Vision (User Story #7): non devono mai finire su GitHub
+google_credential.json

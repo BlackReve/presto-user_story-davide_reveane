@@ -4,6 +4,8 @@
 /* Bootstrap e Font Awesome installati con npm */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import '@fortawesome/fontawesome-free/css/all.min.css';
+/* Bootstrap Icons (User Story #7): le icone dei controlli di Google Vision nella pagina del revisore */
+@import 'bootstrap-icons';
 
 /* stile personalizzato */
 @import './style.css';

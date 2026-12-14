@@ -11,6 +11,17 @@ class Image extends Model
     protected $fillable = ['path'];
 
     /**
+     * Casting: le etichette di Google Vision (User Story #7) sono salvate come testo nel database,
+     * ma in PHP le uso come array (Laravel le converte da solo in entrambe le direzioni).
+     */
+    protected function casts(): array
+    {
+        return [
+            'labels' => 'array',
+        ];
+    }
+
+    /**
      * Relazione 1-N: una foto appartiene a un solo annuncio.
      */
     public function article(): BelongsTo

@@ -45,15 +45,66 @@
                 {{-- foto caricate dall'utente: il revisore controlla anche quelle --}}
                 <div class="col-12 col-lg-6 order-2 order-lg-1">
                     @if ($article_to_check->images->count() > 0)
-                        <div class="row g-2">
-                            @foreach ($article_to_check->images as $key => $image)
-                                <div class="col-4">
-                                    {{-- getUrl(900, 600): la versione ritagliata dal job ResizeImage --}}
-                                    <img src="{{ $image->getUrl(900, 600) }}" class="img-fluid rounded revisor-img"
-                                        alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article_to_check->title]) }}">
+                        {{-- una card per foto: la foto, le etichette e il controllo dei contenuti di Google Vision (User Story #7) --}}
+                        @foreach ($article_to_check->images as $key => $image)
+                            <div class="card vision-card mb-3">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        {{-- getUrl(900, 600): la versione ritagliata dal job ResizeImage --}}
+                                        <img src="{{ $image->getUrl(900, 600) }}" class="img-fluid rounded-start revisor-img"
+                                            alt="{{ __('ui.photo_n_of', ['n' => $key + 1, 'title' => $article_to_check->title]) }}">
+                                    </div>
+                                    <div class="col-md-5 ps-3">
+                                        <div class="card-body">
+                                            <h5>{{ __('ui.labels') }}</h5>
+                                            @if ($image->labels)
+                                                @foreach ($image->labels as $label)
+                                                    #{{ $label }},
+                                                @endforeach
+                                            @else
+                                                <p class="fst-italic">{{ __('ui.no_labels') }}</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card-body">
+                                            <h5>{{ __('ui.ratings') }}</h5>
+                                            {{-- in ogni colonna c'è la classe dell'icona salvata dal job GoogleVisionSafeSearch --}}
+                                            <div class="row justify-content-center">
+                                                <div class="col-2">
+                                                    <div class="text-center mx-auto {{ $image->adult }}"></div>
+                                                </div>
+                                                <div class="col-10">{{ __('ui.rating_adult') }}</div>
+                                            </div>
+                                            <div class="row justify-content-center">
+                                                <div class="col-2">
+                                                    <div class="text-center mx-auto {{ $image->violence }}"></div>
+                                                </div>
+                                                <div class="col-10">{{ __('ui.rating_violence') }}</div>
+                                            </div>
+                                            <div class="row justify-content-center">
+                                                <div class="col-2">
+                                                    <div class="text-center mx-auto {{ $image->spoof }}"></div>
+                                                </div>
+                                                <div class="col-10">{{ __('ui.rating_spoof') }}</div>
+                                            </div>
+                                            <div class="row justify-content-center">
+                                                <div class="col-2">
+                                                    <div class="text-center mx-auto {{ $image->racy }}"></div>
+                                                </div>
+                                                <div class="col-10">{{ __('ui.rating_racy') }}</div>
+                                            </div>
+                                            <div class="row justify-content-center">
+                                                <div class="col-2">
+                                                    <div class="text-center mx-auto {{ $image->medical }}"></div>
+                                                </div>
+                                                <div class="col-10">{{ __('ui.rating_medical') }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            @endforeach
-                        </div>
+                            </div>
+                        @endforeach
                     @else
                         {{-- nessuna foto: segnaposto, e il revisore lo sa --}}
                         <img src="{{ $article_to_check->cover_url }}" class="img-fluid rounded revisor-img w-100"

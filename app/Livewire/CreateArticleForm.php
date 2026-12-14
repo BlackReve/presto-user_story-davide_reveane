@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Jobs\GoogleVisionLabelImage;
+use App\Jobs\GoogleVisionSafeSearch;
 use App\Jobs\ResizeImage;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
@@ -142,6 +144,9 @@ class CreateArticleForm extends Component
                 $newImage = $this->article->images()->create(['path' => $image->store($newFileName, 'public')]);
                 // il ritaglio lo fa un job in coda (User Story #6): la pubblicazione non aspetta
                 dispatch(new ResizeImage($newImage->path, 900, 600));
+                // controlli di Google Vision, anche loro in coda (User Story #7)
+                dispatch(new GoogleVisionSafeSearch($newImage->id));
+                dispatch(new GoogleVisionLabelImage($newImage->id));
             }
 
             // cancello la cartella dei file temporanei di Livewire.

@@ -207,6 +207,16 @@ return [
     'remove' => 'Rimuovi',
     'remove_photo' => 'Rimuovi la foto :n',
     'no_photos' => 'Il venditore non ha caricato foto.',
+
+    // Google Vision (User Story #7)
+    'labels' => 'Etichette',
+    'no_labels' => 'Nessuna etichetta',
+    'ratings' => 'Contenuti',
+    'rating_adult' => 'Per adulti',
+    'rating_violence' => 'Violenza',
+    'rating_spoof' => 'Satira / fotomontaggio',
+    'rating_racy' => 'Ammiccante',
+    'rating_medical' => 'Medico',
     'photos_count' => '{0} nessuna foto|{1} :count foto|[2,*] :count foto',
     'val_image_type' => 'Puoi caricare solo immagini (jpg, png, webp...)',
     'val_image_size' => 'Ogni foto può pesare al massimo 1 MB',

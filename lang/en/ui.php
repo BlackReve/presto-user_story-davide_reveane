@@ -206,6 +206,16 @@ return [
     'remove' => 'Remove',
     'remove_photo' => 'Remove photo :n',
     'no_photos' => 'The seller did not upload any photos.',
+
+    // Google Vision (User Story #7)
+    'labels' => 'Labels',
+    'no_labels' => 'No labels',
+    'ratings' => 'Content',
+    'rating_adult' => 'Adult',
+    'rating_violence' => 'Violence',
+    'rating_spoof' => 'Spoof',
+    'rating_racy' => 'Racy',
+    'rating_medical' => 'Medical',
     'photos_count' => '{0} no photos|{1} :count photo|[2,*] :count photos',
     'val_image_type' => 'You can only upload images (jpg, png, webp...)',
     'val_image_size' => 'Each photo can be at most 1 MB',
