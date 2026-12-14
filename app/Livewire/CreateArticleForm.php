@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Jobs\GoogleVisionLabelImage;
 use App\Jobs\GoogleVisionSafeSearch;
+use App\Jobs\RemoveFaces;
 use App\Jobs\ResizeImage;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
@@ -142,11 +143,16 @@ class CreateArticleForm extends Component
             foreach ($this->images as $image) {
                 $newFileName = "articles/{$this->article->id}";
                 $newImage = $this->article->images()->create(['path' => $image->store($newFileName, 'public')]);
-                // il ritaglio lo fa un job in coda (User Story #6): la pubblicazione non aspetta
-                dispatch(new ResizeImage($newImage->path, 900, 600));
-                // controlli di Google Vision, anche loro in coda (User Story #7)
-                dispatch(new GoogleVisionSafeSearch($newImage->id));
-                dispatch(new GoogleVisionLabelImage($newImage->id));
+                // catena di job in coda (User Story #8): la pubblicazione non aspetta.
+                // withChain: ogni job parte solo quando il precedente è finito, in quest'ordine:
+                // 1. RemoveFaces copre i volti sull'originale (US8)
+                // 2. ResizeImage ritaglia la foto già censurata (US6)
+                // 3-4. controlli di Google Vision (US7)
+                RemoveFaces::withChain([
+                    new ResizeImage($newImage->path, 900, 600),
+                    new GoogleVisionSafeSearch($newImage->id),
+                    new GoogleVisionLabelImage($newImage->id),
+                ])->dispatch($newImage->id);
             }
 
             // cancello la cartella dei file temporanei di Livewire.
