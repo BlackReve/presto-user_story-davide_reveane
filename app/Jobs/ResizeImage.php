@@ -6,6 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Spatie\Image\Enums\CropPosition;
 use Spatie\Image\Enums\ImageDriver;
+use Spatie\Image\Enums\Unit;
 use Spatie\Image\Image;
 
 /**
@@ -38,9 +39,18 @@ class ResizeImage implements ShouldQueue
         $srcPath = storage_path().'/app/public/'.$this->path.'/'.$this->fileName;
         $destPath = storage_path().'/app/public/'.$this->path."/crop_{$w}x{$h}_".$this->fileName;
 
-        // carico la foto originale, ritaglio $w x $h dal centro e salvo il ritaglio accanto all'originale
+        // carico la foto originale, ritaglio $w x $h dal centro,
+        // aggiungo il logo di Presto come watermark (User Story #9) e salvo il ritaglio accanto all'originale
         Image::useImageDriver(ImageDriver::Gd)->load($srcPath)
             ->crop($w, $h, CropPosition::Center)
+            ->watermark(
+                base_path('resources/img/watermark.png'),
+                width: 150,
+                height: 150,
+                paddingX: 5,
+                paddingY: 5,
+                paddingUnit: Unit::Percent
+            )
             ->save($destPath);
     }
 }
