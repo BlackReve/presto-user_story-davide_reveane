@@ -19,11 +19,10 @@ class RevisorController extends Controller
      */
     public function index()
     {
-        // primo annuncio ancora da revisionare (is_accepted null), escludendo quelli del revisore stesso:
-        // nessuno deve poter approvare i propri annunci
+        // primo annuncio ancora da revisionare (is_accepted null), come nella guida:
+        // Article::where('is_accepted', null)->first(); with() carica anche categoria, autore e foto
         $article_to_check = Article::with(['category', 'user', 'images'])
             ->whereNull('is_accepted')
-            ->where('user_id', '!=', Auth::id())
             ->oldest()
             ->first();
 
@@ -64,11 +63,6 @@ class RevisorController extends Controller
         // se un altro revisore l'ha già valutato nel frattempo, non lo tocco
         if (! is_null($article->is_accepted)) {
             return redirect()->route('revisor.index')->with('errorMessage', __('ui.already_revised', ['title' => $article->title]));
-        }
-
-        // il revisore non può valutare i propri annunci
-        if ($article->user_id === Auth::id()) {
-            return redirect()->route('revisor.index')->with('errorMessage', __('ui.cannot_review_own'));
         }
 
         $article->setAccepted($accepted);

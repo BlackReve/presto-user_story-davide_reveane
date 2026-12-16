@@ -145,7 +145,6 @@ return [
 
     // mensajes tras las acciones del revisor
     'already_revised' => 'El anuncio ":title" ya ha sido revisado.',
-    'cannot_review_own' => 'No puedes revisar un anuncio tuyo.',
     'article_accepted' => 'Has aceptado el anuncio ":title".',
     'article_rejected' => 'Has rechazado el anuncio ":title".',
     'nothing_to_undo' => 'No hay acciones que deshacer.',

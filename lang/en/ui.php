@@ -145,7 +145,6 @@ return [
 
     // reviewer action messages
     'already_revised' => 'The ad ":title" has already been reviewed.',
-    'cannot_review_own' => 'You cannot review your own ad.',
     'article_accepted' => 'You accepted the ad ":title".',
     'article_rejected' => 'You rejected the ad ":title".',
     'nothing_to_undo' => 'There is nothing to undo.',

@@ -146,7 +146,6 @@ return [
 
     // messaggi dopo le azioni del revisore
     'already_revised' => 'L\'annuncio ":title" è già stato revisionato.',
-    'cannot_review_own' => 'Non puoi revisionare un tuo annuncio.',
     'article_accepted' => 'Hai accettato l\'annuncio ":title".',
     'article_rejected' => 'Hai rifiutato l\'annuncio ":title".',
     'nothing_to_undo' => 'Non ci sono operazioni da annullare.',
